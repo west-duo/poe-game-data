@@ -130,8 +130,8 @@ GGPK 에는 고유 아이템 → 모드 연결이 없다(서버에만 있다). �
 Community(MIT)의 `src/Export/Uniques` 커밋 고정 사본에서 가져오고, 숫자 범위·문구(5언어)는 같은 GGPK 의 `Mods`·스탯 설명으로 그린다.
 - `mods = { source: "<PoB 저장소>@<커밋>", implicits: [{ modId, lines }], explicits: [...], partial }` — `lines` 꼴은 베이스 `implicits` 와 같다
   (`{ stat, value, text }`, 여러 스탯이 한 문장이면 첫 줄에만 문장, 나머지 `null`).
-- 지금 판(Current) 옵션만 싣는다. 부위·유산처럼 **고르는 변형에만 붙는 옵션과 모드 ID 가 아닌 줄(부여 스킬 등)은 빼고 `partial: true`**.
-- PoB 에 없는 고유는 `mods: null`(지어내지 않는다). v2026.11.30: poe2 449 중 437 · poe1 1,442 중 1,351. 인용구(`flavour`)는 아직 없다.
+- 지금 판(Current) 옵션만 싣는다. 부위·유산처럼 **고르는 변형에만 붙는 옵션, 모드 ID 가 아니거나 문장을 그릴 수 없는 줄(부여 스킬 등)은 빼고 `partial: true`**.
+- PoB 에 없는 고유와 PoB 에 같은 이름이 둘 이상인 고유(Grand Spectrum 등)는 `mods: null`(지어내지 않는다). v2026.11.30: poe2 449 중 434 · poe1 1,442 중 1,334. 인용구(`flavour`)는 아직 없다.
 
 ## 데이터 범위 / 한계
 - **poe2**: 베이스 4,872 · 스킬 735 · 보조젬 611 · 고유 449, 아이콘 관계 4,872/4,872
