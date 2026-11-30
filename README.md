@@ -13,7 +13,8 @@ poe2/
   json/<group>/<class>/*.json   # 베이스 아이템 (5언어)
   skills/json/ActiveSkills.json
   uniques/json/uniques.json
-  modifiers/json/<class>.json
+  modifiers/records.json         # 모드 기록 한 벌(id → 기록) — 아래 「모드 풀 형식」
+  modifiers/json/<class>.json    # 부위별 풀 — 원소는 참조 { id, weight, sources? }
 poe1/
   _index.json          # { gamePatch, langs, snapshot, ggpkIndexSha256, imageStrategy, generated, groups/skills/uniques/modifiers }
   json/<group>/<class>/*.json   # 베이스 아이템 (5언어)
@@ -112,6 +113,26 @@ builds['Manyshot'].skillPools.skill1     // [11495, 58425] — 이 빌드는 항
   High 의 27% 가 최빈값보다 적게** 채워져 있었고, 같은 용병 안에서도 스킬마다 달랐다(스킬 단위 개체차).
   "이 등급이면 N개"라는 기대값으로 쓰지 말고 `observed`(슬롯 수 → 건수) 분포를 볼 것.
 
+## 모드 풀 형식 (v2026.11.30 부터 — `poe-game-data/mod-records@1`)
+같은 모드 기록을 부위 파일마다 되풀이하지 않는다(jsDelivr 패키지 한도 50 MB — 모드 풀 12.6 → 6.1 MiB).
+- `<game>/modifiers/records.json` = `{ format, game, effectLangs, noEffect?, count, inline, records: { <모드 id>: 기록 } }`.
+  기록에는 부위마다 다른 칸(`weight`·`sources`)과 `effect` 가 없다. **효과 문장은 `stats[].text` 에만 있다** — 옛 `effect`
+  는 `stats[].text[lang]` 을 줄바꿈으로 이은 것과 같다.
+- `<game>/modifiers/json/<class>.json` 의 `buckets.<버킷>.<prefix|suffix>` 원소는 참조 `{ id, weight, sources? }` 이다.
+  기록과 모양이 다른 원소(POE1 에센스 버킷 — 어느 에센스가 주는지를 담는다)는 옛 꼴 그대로이고 `stats` 가 있다.
+- 펴는 규칙: 원소에 `stats` 가 있으면 그대로, 없으면 `{ id, ...records[id], ...원소 }`. 옛 `effect` 가 필요하면
+  `effectLangs` 의 언어마다 `stats[].text` 를 이어 만든다(`noEffect` 에 든 id 는 원래 effect 가 없던 기록).
+  정본·되돌리기 시험: poe-ggpk-extractor `lib/mod-records.mjs` · `test/mod-records.test.mjs`. 소비처 예: poe-exile-kr `tools/lib/mod-pool.mjs`.
+- `_index.json` 의 `modifierRecords = { jsonPath, format, count }` 로 기록 파일을 찾는다.
+
+## 고유 아이템 옵션 (v2026.11.30 부터)
+GGPK 에는 고유 아이템 → 모드 연결이 없다(서버에만 있다). 「어느 고유가 어느 모드 ID 를 갖나」 만 Path of Building
+Community(MIT)의 `src/Export/Uniques` 커밋 고정 사본에서 가져오고, 숫자 범위·문구(5언어)는 같은 GGPK 의 `Mods`·스탯 설명으로 그린다.
+- `mods = { source: "<PoB 저장소>@<커밋>", implicits: [{ modId, lines }], explicits: [...], partial }` — `lines` 꼴은 베이스 `implicits` 와 같다
+  (`{ stat, value, text }`, 여러 스탯이 한 문장이면 첫 줄에만 문장, 나머지 `null`).
+- 지금 판(Current) 옵션만 싣는다. 부위·유산처럼 **고르는 변형에만 붙는 옵션과 모드 ID 가 아닌 줄(부여 스킬 등)은 빼고 `partial: true`**.
+- PoB 에 없는 고유는 `mods: null`(지어내지 않는다). v2026.11.30: poe2 449 중 437 · poe1 1,442 중 1,351. 인용구(`flavour`)는 아직 없다.
+
 ## 데이터 범위 / 한계
 - **poe2**: 베이스 4,872 · 스킬 735 · 보조젬 611 · 고유 449, 아이콘 관계 4,872/4,872
   (내용 중복 제거 자산 2,615개, 텍스트 5언어)
@@ -120,7 +141,7 @@ builds['Manyshot'].skillPools.skill1     // [11495, 58425] — 이 빌드는 항
 - **JSON/Git에는 이미지 미포함** — `image` 필드는 계속 `null`. PoE2 아이콘 PNG는 extractor의 로컬
   작업 산출물로만 유지하고, 오버레이에는 임베딩·해시 같은 파생 특징만 포함한다. 데이터 저작권과
   비제휴 고지는 그대로 적용된다.
-- uniques: **en/kr만**, explicit mods·다국어는 향후 보강.
+- uniques: 이름·부위 5언어. **옵션(`mods`)은 v2026.11.30 부터** — 아래 「고유 아이템 옵션」.
 - **`dust` (poe1 uniques 전용)**: 킹스마치 분해 먼지 **계수**이지 최종 먼지량이 아니다. 1,428개 중
   1,426개 보유(분해 대상 아닌 2개는 `null`), poe2 배출본엔 필드 자체가 없다. 환산은 아래 참조.
 - `names/`: 베이스+스킬의 영문명 기준 파생 사전(poe1 4,415 · poe2 4,968 고유명). 같은 영문명에 다른
