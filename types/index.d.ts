@@ -19,6 +19,37 @@ export interface ModifierEntry {
   totalCount: number;
   buckets: string[];
 }
+export interface ModifierRecordsEntry { jsonPath: string; format: 'poe-game-data/mod-records@1'; count: number; }
+/** 모드 효과 한 줄 — 문장은 여기에만 있다(옛 effect = stats[].text[lang] 을 줄바꿈으로 이은 것). */
+export interface ModStatLine {
+  stats: { stat: string; valueRange: [number, number] }[];
+  value?: string;
+  text: Partial<Record<Lang, string | null>>;
+}
+/** records.json 의 기록 — 부위마다 다른 칸(weight·sources)과 effect 는 없다. 그 밖의 칸은 게임·버킷마다 더 있을 수 있다. */
+export interface ModRecord {
+  affixType?: string;
+  tier?: number;
+  valueRanges?: [number, number][];
+  name?: LocalizedString;
+  group?: string[];
+  stats: ModStatLine[];
+  [key: string]: unknown;
+}
+/** 부위 파일 buckets 원소 — 참조이거나, 기록과 모양이 달라 그대로 둔 원소(stats 가 있다 — POE1 에센스 버킷). */
+export type ModPoolEntry = { id: string; weight?: number; sources?: unknown[] } | (ModRecord & { id: string });
+export interface ModifierRecordsFile {
+  format: 'poe-game-data/mod-records@1';
+  game?: 'poe1' | 'poe2';
+  /** 옛 effect 를 다시 만들 언어 */
+  effectLangs: Lang[];
+  /** 원래 effect 가 없던 기록 id */
+  noEffect?: string[];
+  count: number;
+  /** 참조로 바꾸지 않고 그대로 둔 원소 수 */
+  inline: number;
+  records: Record<string, ModRecord>;
+}
 export interface ItemIconSummary {
   totalItems: number;
   ready: number;
@@ -54,6 +85,8 @@ export interface GameIndex {
   supportGems?: FlatEntry;
   uniques?: FlatEntry;
   modifiers?: Record<string, ModifierEntry>;
+  /** v2026.11.30 부터 — 모드 기록 한 벌의 자리. 부위 파일 원소는 이 기록을 가리키는 참조다(ModifierRecordsFile). */
+  modifierRecords?: ModifierRecordsEntry;
   /** poe2 전용. 원본 PNG는 로컬 생성물이고 공개 데이터에는 관계/해시만 있다. */
   itemIcons?: ItemIconIndexEntry;
 }
@@ -228,6 +261,10 @@ export interface UniqueDust {
   /** 무자비(Ruthless) 리그 계수 */
   ruthless: number;
 }
+export interface UniqueModLine { stat: string; value: string; text: Partial<Record<Lang, string | null>>; }
+export interface UniqueModGroup { modId: string; lines: UniqueModLine[]; }
+/** 고유 아이템 옵션 — 어느 모드인지는 PoB(source), 값·문구는 GGPK. 고르는 변형에만 붙는 옵션을 뺐으면 partial. */
+export interface UniqueMods { source: string; implicits: UniqueModGroup[]; explicits: UniqueModGroup[]; partial: boolean; }
 export interface Unique {
   id: string;
   name: LocalizedString;
@@ -235,7 +272,8 @@ export interface Unique {
   art: { ivId?: string; dds: string } | null;
   image: string | null;
   flavour: LocalizedString | null;
-  mods: unknown | null;
+  /** v2026.11.30 부터. PoB 에 없는 고유는 null. */
+  mods: UniqueMods | null;
   /** poe1 전용 — poe2 배출본에는 이 필드가 없다 */
   dust?: UniqueDust | null;
 }
