@@ -2,8 +2,59 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { brotliDecompressSync } from 'node:zlib';
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+
+// 스탯 설명 규칙(README 「스탯 설명 규칙」) — 판의 GGPK 와 같은 출처이고, 풀면 겉에 적힌 수만큼 블록과 문장이 맞아야 한다.
+for (const game of ['poe1', 'poe2']) {
+  test(`${game} 스탯 설명 규칙은 같은 판의 GGPK 에서 나왔고 풀면 블록·문장 수가 맞는다`, () => {
+    const doc = readJson(`${game}/stat-rules.json`);
+    assert.equal(doc.format, 'poe-game-data/stat-rules@1');
+    assert.equal(doc.game, game);
+    assert.equal(doc.ggpkIndexSha256, readJson(`${game}/_index.json`).ggpkIndexSha256);
+    assert.deepEqual(doc.langs, ['en', 'kr']);
+    assert.equal(doc.encoding, 'br+base64');
+    assert.ok(Object.keys(doc.sources).length > 0);
+    for (const sha of Object.values(doc.sources)) assert.match(sha, /^[a-f0-9]{64}$/);
+    const { blocks, en, kr } = JSON.parse(brotliDecompressSync(Buffer.from(doc.blocks, 'base64')).toString('utf8'));
+    assert.equal(blocks.length, doc.count);
+    assert.ok(doc.count > 10_000, `블록이 ${doc.count}개뿐입니다`);
+    for (const [lang, texts] of [['en', en], ['kr', kr]]) {
+      assert.equal(blocks.reduce((sum, block) => sum + block[lang].length, 0), texts.length, `${lang} 문장 수`);
+    }
+    for (const block of blocks) {
+      assert.ok(Object.hasOwn(doc.sources, block.file), `출처에 없는 파일 ${block.file}`);
+      assert.ok(block.stats.length > 0);
+      for (const rule of [...block.en, ...block.kr]) {
+        assert.equal(rule.conds.length, block.stats.length);
+        for (const [slot] of rule.handlers) assert.ok(slot >= 0 && slot < block.stats.length);
+      }
+    }
+    // 한글 갈래가 있는 블록이 대부분이어야 한다(한글 묶음을 놓치면 조용히 영문만 남는다).
+    assert.ok(blocks.filter((block) => block.kr.length).length / blocks.length > 0.95);
+  });
+
+  // 아이템 복사 글 문구(README 「아이템 복사 글 문구」) — 머리·품질·분류 짝이 모두 있어야 한글 자세히 복사를 되돌릴 수 있다.
+  test(`${game} 아이템 복사 글 문구는 Id 별 한·영 짝이고 필수 머리가 있다`, () => {
+    const labels = readJson(`${game}/dict/item-labels.json`);
+    assert.deepEqual(Object.keys(labels).sort(), ['modTags', 'qualityTypes', 'strings']);
+    for (const [section, min] of [['strings', 30], ['modTags', 15], ['qualityTypes', 10]]) {
+      const entries = Object.entries(labels[section]);
+      assert.ok(entries.length >= min, `${section} ${entries.length}개`);
+      for (const [id, pair] of entries) {
+        assert.deepEqual(Object.keys(pair).sort(), ['en', 'kr'], `${section}.${id}`);
+        assert.ok(pair.en.trim() && pair.kr.trim(), `${section}.${id}`);
+      }
+    }
+    for (const id of ['ModDescriptionLinePrefix', 'ModDescriptionLineSuffix', 'ModDescriptionLineImplicit', 'ModDescriptionLineUnique',
+      'ModDescriptionLineTier', 'DescriptionLabelFixedValueStat', 'AlternateQualityModIncreaseText']) {
+      assert.ok(Object.hasOwn(labels.strings, id), id);
+    }
+    assert.equal(labels.strings.ModDescriptionLineTier.en, ' (Tier: {0})');
+    assert.equal(labels.modTags.attribute.en, 'Attribute');
+  });
+}
 
 function poe2BaseItems() {
   const index = readJson('poe2/_index.json');

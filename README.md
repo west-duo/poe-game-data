@@ -15,6 +15,8 @@ poe2/
   uniques/json/uniques.json
   modifiers/records.json         # 모드 기록 한 벌(id → 기록) — 아래 「모드 풀 형식」
   modifiers/json/<class>.json    # 부위별 풀 — 원소는 참조 { id, weight, sources? }
+  stat-rules.json                # 스탯 설명 규칙(한·영 갈래·값 조건·처리기) — 아래 「스탯 설명 규칙」 (poe1 도 같은 자리)
+  dict/item-labels.json          # 아이템 「자세히 복사」 글의 게임 문구 Id 별 한·영 — 아래 「아이템 복사 글 문구」 (poe1 도 같은 자리)
 poe1/
   _index.json          # { gamePatch, langs, snapshot, ggpkIndexSha256, imageStrategy, generated, groups/skills/uniques/modifiers }
   json/<group>/<class>/*.json   # 베이스 아이템 (5언어)
@@ -132,6 +134,31 @@ Community(MIT)의 `src/Export/Uniques` 커밋 고정 사본에서 가져오고, 
   (`{ stat, value, text }`, 여러 스탯이 한 문장이면 첫 줄에만 문장, 나머지 `null`).
 - 지금 판(Current) 옵션만 싣는다. 부위·유산처럼 **고르는 변형에만 붙는 옵션, 모드 ID 가 아니거나 문장을 그릴 수 없는 줄(부여 스킬 등)은 빼고 `partial: true`**.
 - PoB 에 없는 고유와 PoB 에 같은 이름이 둘 이상인 고유(Grand Spectrum 등)는 `mods: null`(지어내지 않는다). v2026.11.30: poe2 449 중 434 · poe1 1,442 중 1,334. 인용구(`flavour`)는 아직 없다.
+
+## 스탯 설명 규칙 (`<game>/stat-rules.json` — `poe-game-data/stat-rules@1`)
+`dict/stats.json` 은 숫자를 `#` 으로 바꾼 한·영 글 짝뿐이라, 값에 따라 문장이 바뀌는 줄(증가·감소, 단수·복수, 1 일 때 다른 글)과
+이름 자리(스킬·몬스터 이름이 들어가는 줄)·여러 스탯이 한 문장인 줄을 되돌릴 수 없다. 이 파일은 게임의 스탯 설명 원문
+(`Metadata/StatDescriptions/*.txt`)을 그대로 옮긴 규칙이다 — 스탯 id, 언어별 갈래, 값 조건, 글 틀, 값·이름을 바꾸는 처리기, 꼬리말.
+한글 아이템 글에서 스탯 id 와 원래 값을 찾아 같은 값의 영문 문장을 고를 때 쓴다(예: poe-exile-kr 의 한글 아이템 붙여넣기).
+- 겉: `{ format, game, ggpkIndexSha256, sources: { <원문 파일>: <sha256> }, langs: ["en","kr"], count, encoding: "br+base64", blocks }` —
+  끝 개행 없는 한 줄 JSON. `ggpkIndexSha256` 은 같은 판 `<game>/_index.json` 의 값과 같다.
+- `blocks` 는 Base64 → Brotli 풀기 → UTF-8 JSON `{ blocks, en, kr }`. 안쪽 블록 `{ file, stats, en, kr }` 의 갈래에는 `text` 가 빠져 있고,
+  언어별 문장 배열(`en`·`kr`)을 앞에서부터 하나씩 같은 언어의 갈래 순서대로 넣으면 원래 규칙이 된다. 풀린 블록 수 = `count`.
+- 갈래: `{ conds, text, handlers: [[스탯 번호, 처리기]], tail?, reminder?, canonical? }`. `kr` 이 빈 블록은 영문만 있는 스탯이다.
+  같은 스탯 묶음이 여러 파일에 나오면 모두 실었다 — 사전과 같은 우선순위는 먼저 나온 묶음이다.
+- 정본·풀기·사용 예: poe-ggpk-extractor `build-stat-rules.mjs` · `lib/stat-rules-codec.mjs`(`decodeStatRules`) · 그 README 「스탯 설명 규칙」.
+
+## 아이템 복사 글 문구 (`<game>/dict/item-labels.json`)
+한국어 클라이언트의 아이템 「자세히 복사」(Ctrl+Alt+C) 글에 나오는 게임 문구 — 머리 줄(`{ 고유 속성 부여 — 능력치  — 20% 증가 }`),
+기폭제 품질 줄(`퀄리티 (능력치 속성 부여)`), 줄 끝 표시(` — 변경이 불가능한 값`), 요구 사항·반경 같은 속성 줄 이름 — 의 한·영 짝이다.
+같은 글이 여러 뜻으로 쓰이므로(「중간」) 한→영 한 줄 사전이 아니라 원천 Id 별로 싣는다.
+- `{ strings: { <ClientStrings Id>: { en, kr } }, modTags: { <Tags Id>: { en, kr } }, qualityTypes: { <AlternateQualityTypes Id>: { en, kr } } }`
+- `strings` — `ModDescriptionLine*`(머리·등급·단계 꼬리)·`JewelRadius*` 와 고른 Id(품질 증가분 `AlternateQualityModIncreaseText`,
+  줄 끝 `DescriptionLabelFixedValueStat`, 요구 사항 `ItemRequirementsLabel`·`ItemPopupRequirements` 등). 서식·링크 표기는 뗐고 앞뒤 빈칸
+  (` (Tier: {0})`)과 `{0}` 자리는 원문 그대로다.
+- `modTags` — 옵션 분류 표시명(능력치=Attribute 등). poe1 은 `Tags.Name`, poe2 는 `Tags.DisplayString` 에서 온다.
+- `qualityTypes` — 기폭제·품질 종류 줄(`AlternateQualityTypes.Description`).
+- 정본: poe-ggpk-extractor `lib/item-labels.mjs` · `build-client-strings.mjs`. 소비처 예: poe-exile-kr 의 한글 아이템 붙여넣기.
 
 ## 데이터 범위 / 한계
 - **poe2**: 베이스 4,872 · 스킬 735 · 보조젬 611 · 고유 449, 아이콘 관계 4,872/4,872

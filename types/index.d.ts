@@ -50,6 +50,52 @@ export interface ModifierRecordsFile {
   inline: number;
   records: Record<string, ModRecord>;
 }
+/** `<game>/stat-rules.json` — 스탯 설명 규칙(README 「스탯 설명 규칙」). blocks 는 br+base64 로 묶은 { blocks, en, kr }. */
+export interface StatRulesFile {
+  format: 'poe-game-data/stat-rules@1';
+  game: 'poe1' | 'poe2';
+  /** 같은 판 `<game>/_index.json` 의 ggpkIndexSha256 */
+  ggpkIndexSha256: string;
+  /** 원문 파일(Metadata/StatDescriptions/…) → 줄 끝을 LF 로 맞춘 SHA-256 */
+  sources: Record<string, string>;
+  langs: ['en', 'kr'];
+  /** 풀린 블록 수 */
+  count: number;
+  encoding: 'br+base64';
+  blocks: string;
+}
+/** 풀린 규칙의 갈래 하나 — 원문 순서. */
+export interface StatRuleBranch {
+  /** 스탯 순서대로 나눈 원문 조건 토큰(예: ["1|#", "!0"]) */
+  conds: string[];
+  /** 자리 번호·부호 서식·링크 표기를 품은 글 틀(원문의 \n 은 실제 줄바꿈) */
+  text: string;
+  /** [0부터 센 스탯 번호, 처리기 이름] — 줄에 나온 순서 */
+  handlers: [number, string][];
+  /** 꼬리가 있을 때만 — 원문 토큰 전부 */
+  tail?: string[];
+  /** reminderstring 뒤의 이름들 */
+  reminder?: string[];
+  /** canonical_line·canonical_stat 이 있으면 true */
+  canonical?: true;
+}
+/** `<game>/dict/item-labels.json` — 아이템 「자세히 복사」 글의 게임 문구(README 「아이템 복사 글 문구」). 원천 Id 별 한·영. */
+export interface ItemLabelPair { en: string; kr: string; }
+export interface ItemLabelsFile {
+  /** ClientStrings Id → 문구(ModDescriptionLine*·JewelRadius*·고른 Id). 앞뒤 빈칸과 {0} 자리는 원문 그대로 */
+  strings: Record<string, ItemLabelPair>;
+  /** Tags Id → 옵션 분류 표시명(poe1 Tags.Name, poe2 Tags.DisplayString) */
+  modTags: Record<string, ItemLabelPair>;
+  /** AlternateQualityTypes Id → 기폭제·품질 종류 줄 */
+  qualityTypes: Record<string, ItemLabelPair>;
+}
+/** 풀린 규칙 블록 하나 — 원문 파일의 description 하나. kr 이 비면 영문만 있는 스탯이다. */
+export interface StatRuleBlock {
+  file: string;
+  stats: string[];
+  en: StatRuleBranch[];
+  kr: StatRuleBranch[];
+}
 export interface ItemIconSummary {
   totalItems: number;
   ready: number;
