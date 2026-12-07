@@ -99,8 +99,8 @@ export interface AffixNamesFile {
   domains: Record<string, { itemClasses: string[]; bases?: Record<string, string[]> } | { added: true }>;
   /** 영문 이름 → 한글 이름(접미는 「- 출혈 면역」 꼴) */
   names: Record<string, { prefix: Record<string, string>; suffix: Record<string, string> }>;
-  /** 한글이 갈려 names 에 싣지 않은 이름. mods = 그 한글을 쓰는 모드 수 */
-  conflicts: { domain: number; side: 'prefix' | 'suffix'; en: string; kr: { text: string; mods: number }[] }[];
+  /** 한글이 갈려 names 에 싣지 않은 이름. ids = 그 한글을 쓰는 모드 Id, tags = 그 모드들의 가중치가 0 보다 큰 출현 태그 */
+  conflicts: { domain: number; side: 'prefix' | 'suffix'; en: string; kr: { text: string; ids: string[]; tags: string[] }[] }[];
 }
 export interface StatRuleBlock {
   file: string;

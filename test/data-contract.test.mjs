@@ -72,6 +72,7 @@ test('poe1 접두·접미 이름표는 쓰임마다 갈려 있고 모드 풀의 
   }
   for (const { domain, side, en, kr } of doc.conflicts) {
     assert.ok(kr.length > 1, en);
+    for (const { text, ids, tags } of kr) assert.ok(/[가-힣]/.test(text) && ids.length > 0 && Array.isArray(tags), en);
     assert.ok(!Object.hasOwn(doc.names[domain][side], en), `한글이 갈린 ${en} 이 names 에도 있다`);
   }
   // 모드 풀에 실린 접두·접미 이름은 어느 쓰임엔가 같은 한글로 있어야 한다

@@ -168,7 +168,7 @@ Community(MIT)의 `src/Export/Uniques` 커밋 고정 사본에서 가져오고, 
 { format, game, gamePatch,
   domains: { <쓰임>: { itemClasses: [<ItemClasses Id>], bases?: { <ItemClasses Id>: [영문 기본 아이템 이름] } } | { added: true } },
   names: { <쓰임>: { prefix: { <영문>: <한글> }, suffix: { <영문>: <한글> } } },
-  conflicts: [{ domain, side, en, kr: [{ text, mods }] }] }
+  conflicts: [{ domain, side, en, kr: [{ text, ids: [모드 Id], tags: [출현 태그] }] }] }
 ```
 - **쓰임**은 `Mods.Domain` 번호다(1 장비 · 2 플라스크 · 10 주얼 · 13 심연 주얼 · 21 스킬 군 주얼 · 35 짐승 부적 …). 같은 영문이라도 쓰임마다
   한글이 다를 수 있다 — 「of the Slayer」는 심연 주얼에서 「- 처형자」, 짐승 부적에서 「- 슬레이어」다. 쓰임을 합쳐 한 표로 만들지 않는다.
@@ -178,7 +178,8 @@ Community(MIT)의 `src/Export/Uniques` 커밋 고정 사본에서 가져오고, 
   플라스크 이름으로는 게임 파일에 없다.
 - 접두·접미 양쪽에 다 있는 이름(`Upgraded`·`of the Order`)은 양쪽에 싣는다. 한글은 게임 원문 그대로다(접미는 「- 출혈 면역」 꼴).
 - 쓰임·자리·영문이 같은데 한글이 둘 이상인 이름은 `names` 에 없고 `conflicts` 에만 있다(v2026.12.07: `Chaining`·`Profane`·`Chosen`).
-  게임 파일에 한글이 없는 이름은 싣지 않는다.
+  한글마다 그 한글을 쓰는 모드 Id(`ids`)와 가중치가 0 보다 큰 출현 태그(`tags`)가 있다. 아이템의 모드 Id 를 알면 `ids` 로, 모르면 기본 아이템의
+  종류·`tags` 로 가른다. `tags` 가 빈 쪽은 저절로 붙지 않는 모드다. 게임 파일에 한글이 없는 이름은 싣지 않는다.
 - 결합된 아이템의 앞 글 「결합된 {0}」은 `poe1/name-templates.json` 의 `SynthesisedItem` 이다. `{0}` 에는 접두·접미까지 붙은 이름 전체가 들어간다.
 - 정본: poe-ggpk-extractor `lib/affix-names.mjs`(쓰임을 고르는 규칙과 까닭). 소비처 예: poe-exile-kr 웹 PoB 의 마법 아이템 이름.
 
