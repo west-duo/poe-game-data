@@ -90,6 +90,18 @@ export interface ItemLabelsFile {
   qualityTypes: Record<string, ItemLabelPair>;
 }
 /** 풀린 규칙 블록 하나 — 원문 파일의 description 하나. kr 이 비면 영문만 있는 스탯이다. */
+/** 접두·접미 이름표 `poe1/affix-names.json` — README 「접두·접미 이름표」. 키 <쓰임>은 Mods.Domain 번호. */
+export interface AffixNamesFile {
+  format: 'poe-game-data/affix-names@1';
+  game: 'poe1';
+  gamePatch: string;
+  /** added = 기본 아이템이 없고 다른 쓰임의 아이템에 나중에 붙는다. bases 는 종류만으로 쓰임을 못 가르는 것만. */
+  domains: Record<string, { itemClasses: string[]; bases?: Record<string, string[]> } | { added: true }>;
+  /** 영문 이름 → 한글 이름(접미는 「- 출혈 면역」 꼴) */
+  names: Record<string, { prefix: Record<string, string>; suffix: Record<string, string> }>;
+  /** 한글이 갈려 names 에 싣지 않은 이름. mods = 그 한글을 쓰는 모드 수 */
+  conflicts: { domain: number; side: 'prefix' | 'suffix'; en: string; kr: { text: string; mods: number }[] }[];
+}
 export interface StatRuleBlock {
   file: string;
   stats: string[];
