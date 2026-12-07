@@ -22,7 +22,7 @@ poe1/
   json/<group>/<class>/*.json   # 베이스 아이템 (5언어)
 <game>/names/<lang>.json        # 파생: 영문명 -> 표시명 사전 (kr/tw/ru/jp) — dict/ 와 같이 경로 규약
 poe1/mercenaries/*.json         # 용병 해시 -> 이름 사전 (poe1 전용) — 경로 규약
-poe1/affix-names.json           # 아이템 이름에 붙는 접두·접미 이름의 한·영 짝 (poe1 전용) — 아래 「접두·접미 이름표」
+<game>/affix-names.json         # 아이템 이름에 붙는 접두·접미 이름의 한·영 짝 — 아래 「접두·접미 이름표」
 types/index.d.ts
 ```
 
@@ -161,25 +161,29 @@ Community(MIT)의 `src/Export/Uniques` 커밋 고정 사본에서 가져오고, 
 - `qualityTypes` — 기폭제·품질 종류 줄(`AlternateQualityTypes.Description`).
 - 정본: poe-ggpk-extractor `lib/item-labels.mjs` · `build-client-strings.mjs`. 소비처 예: poe-exile-kr 의 한글 아이템 붙여넣기.
 
-## 접두·접미 이름표 (`poe1/affix-names.json` — `poe-game-data/affix-names@1`, v2026.12.07 부터)
+## 접두·접미 이름표 (`<game>/affix-names.json` — `poe-game-data/affix-names@1`, v2026.12.07 부터)
 마법 아이템 이름(「Seething Divine Life Flask of Staunching」)의 앞뒤에 붙는 이름만 모은 한·영 짝이다. 모드 풀(`modifiers/`)에 없는
-옛 시즌 모드(출현 가중치 0)·작업대 제작·장막 해제·짐승 부적의 이름도 있다. 모드의 수치·문장은 없다. 지금은 poe1 만 있다.
+옛 시즌 모드(출현 가중치 0)·작업대 제작·장막 해제·짐승 부적의 이름도 있다. 모드의 수치·문장은 없다. 두 게임의 모양은 같고 쓰임 번호는 다르다.
 ```
 { format, game, gamePatch,
   domains: { <쓰임>: { itemClasses: [<ItemClasses Id>], bases?: { <ItemClasses Id>: [영문 기본 아이템 이름] } } | { added: true } },
   names: { <쓰임>: { prefix: { <영문>: <한글> }, suffix: { <영문>: <한글> } } },
   conflicts: [{ domain, side, en, kr: [{ text, ids: [모드 Id], tags: [출현 태그] }] }] }
 ```
-- **쓰임**은 `Mods.Domain` 번호다(1 장비 · 2 플라스크 · 10 주얼 · 13 심연 주얼 · 21 스킬 군 주얼 · 35 짐승 부적 …). 같은 영문이라도 쓰임마다
+- **쓰임**은 `Mods.Domain` 번호다(poe1: 1 장비 · 2 플라스크 · 10 주얼 · 13 심연 주얼 · 21 스킬 군 주얼 · 35 짐승 부적 …). 같은 영문이라도 쓰임마다
   한글이 다를 수 있다 — 「of the Slayer」는 심연 주얼에서 「- 처형자」, 짐승 부적에서 「- 슬레이어」다. 쓰임을 합쳐 한 표로 만들지 않는다.
 - **찾는 순서**: 아이템 종류(`itemClasses`)로 쓰임을 정하고 그 쓰임의 이름을 먼저 본다. `bases` 가 있는 종류는 기본 아이템 이름까지 봐야
-  갈린다(`Jewel` 은 주얼 10 과 스킬 군 주얼 21). 없으면 `added: true` 인 쓰임(작업대 제작 9 · 화석 16 · 장막 26 · 장막 해제 28 · 용병 41 ·
+  갈린다(`Jewel` 은 주얼 10 과 스킬 군 주얼 21). 없으면 `added: true` 인 쓰임(poe1: 작업대 제작 9 · 화석 16 · 장막 26 · 장막 해제 28 · 용병 41 ·
   두카트 제작 42 — 다른 아이템에 나중에 붙는 것)을 본다. 다른 쓰임의 이름을 빌리지 않는다: 「of Adrenaline」은 센티널(30)에만 있고
   플라스크 이름으로는 게임 파일에 없다.
+- **poe2 의 쓰임**: 1 장비 · 2 플라스크와 호신부 · 6 경로석 · 8 성소 유물 · 11 주얼 · 34 서판 등이고, `added` 는 28 모독과 poe1 에서 남은 10·27 이다.
+  주얼은 쓰임이 하나라 `bases` 가 없다. 「of Rapidity」는 장비(1)에서 「- 신속함」, 주얼(11)에서 「- 신속」이다.
 - 접두·접미 양쪽에 다 있는 이름(`Upgraded`·`of the Order`)은 양쪽에 싣는다. 한글은 게임 원문 그대로다(접미는 「- 출혈 면역」 꼴).
-- 쓰임·자리·영문이 같은데 한글이 둘 이상인 이름은 `names` 에 없고 `conflicts` 에만 있다(v2026.12.07: `Chaining`·`Profane`·`Chosen`).
+- 쓰임·자리·영문이 같은데 한글이 둘 이상인 이름은 `names` 에 없고 `conflicts` 에만 있다(v2026.12.07 poe1: `Chaining`·`Profane`·`Chosen`.
+  poe2: 장비의 `Cobalt`·`Infernal`·`Precise`·`Robust`·`Runic`·`Ruthless`·`Sanguine`, 경로석의 `Precise`, 주얼의 `Burning`).
   한글마다 그 한글을 쓰는 모드 Id(`ids`)와 가중치가 0 보다 큰 출현 태그(`tags`)가 있다. 아이템의 모드 Id 를 알면 `ids` 로, 모르면 기본 아이템의
-  종류·`tags` 로 가른다. `tags` 가 빈 쪽은 저절로 붙지 않는 모드다. 게임 파일에 한글이 없는 이름은 싣지 않는다.
+  종류·`tags` 로 가른다. `tags` 가 빈 쪽은 저절로 붙지 않는 모드다.
+  poe2 주얼의 `Burning` 은 종류(`Jewel`)까지 같아 기본 아이템의 태그(`json/` 의 `tags` — Ruby `strjewel`, Time-Lost Ruby `str_radius_jewel`)를 봐야 갈린다. 게임 파일에 한글이 없는 이름은 싣지 않는다.
 - 결합된 아이템의 앞 글 「결합된 {0}」은 `poe1/name-templates.json` 의 `SynthesisedItem` 이다. `{0}` 에는 접두·접미까지 붙은 이름 전체가 들어간다.
 - 정본: poe-ggpk-extractor `lib/affix-names.mjs`(쓰임을 고르는 규칙과 까닭). 소비처 예: poe-exile-kr 웹 PoB 의 마법 아이템 이름.
 

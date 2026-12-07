@@ -57,34 +57,50 @@ for (const game of ['poe1', 'poe2']) {
 }
 
 // 접두·접미 이름표(README 「접두·접미 이름표」) — 쓰임을 섞거나 모드 풀의 이름을 놓치면 소비처가 조용히 틀린 한글을 낸다.
-test('poe1 접두·접미 이름표는 쓰임마다 갈려 있고 모드 풀의 이름을 모두 담는다', () => {
-  const doc = readJson('poe1/affix-names.json');
-  assert.equal(doc.format, 'poe-game-data/affix-names@1');
-  assert.equal(doc.game, 'poe1');
-  assert.equal(doc.gamePatch, readJson('poe1/name-templates.json').gamePatch);
-  assert.deepEqual(Object.keys(doc.names), Object.keys(doc.domains));
-  for (const [domain, info] of Object.entries(doc.domains)) {
-    assert.ok(info.added === true || info.itemClasses.length > 0, `쓰임 ${domain}`);
-    assert.deepEqual(Object.keys(doc.names[domain]), ['prefix', 'suffix']);
-    for (const side of ['prefix', 'suffix']) {
-      for (const [en, kr] of Object.entries(doc.names[domain][side])) assert.ok(en.trim() && /[가-힣]/.test(kr), `${domain}.${side}.${en}`);
+for (const game of ['poe1', 'poe2']) {
+  test(`${game} 접두·접미 이름표는 쓰임마다 갈려 있고 모드 풀의 이름을 모두 담는다`, () => {
+    const doc = readJson(`${game}/affix-names.json`);
+    assert.equal(doc.format, 'poe-game-data/affix-names@1');
+    assert.equal(doc.game, game);
+    assert.equal(doc.gamePatch, readJson(`${game}/name-templates.json`).gamePatch);
+    assert.deepEqual(Object.keys(doc.names), Object.keys(doc.domains));
+    for (const [domain, info] of Object.entries(doc.domains)) {
+      assert.ok(info.added === true || info.itemClasses.length > 0, `쓰임 ${domain}`);
+      assert.deepEqual(Object.keys(doc.names[domain]), ['prefix', 'suffix']);
+      for (const side of ['prefix', 'suffix']) {
+        for (const [en, kr] of Object.entries(doc.names[domain][side])) assert.ok(en.trim() && /[가-힣]/.test(kr), `${domain}.${side}.${en}`);
+      }
     }
-  }
-  for (const { domain, side, en, kr } of doc.conflicts) {
-    assert.ok(kr.length > 1, en);
-    for (const { text, ids, tags } of kr) assert.ok(/[가-힣]/.test(text) && ids.length > 0 && Array.isArray(tags), en);
-    assert.ok(!Object.hasOwn(doc.names[domain][side], en), `한글이 갈린 ${en} 이 names 에도 있다`);
-  }
-  // 모드 풀에 실린 접두·접미 이름은 어느 쓰임엔가 같은 한글로 있어야 한다
-  const known = new Set(Object.values(doc.names).flatMap(({ prefix, suffix }) => [...Object.entries(prefix), ...Object.entries(suffix)]).map((pair) => pair.join('\n')));
-  for (const { en, kr } of doc.conflicts) for (const { text } of kr) known.add(`${en}\n${text}`);
-  const missing = new Set(Object.values(readJson('poe1/modifiers/records.json').records)
-    .filter(({ name }) => name?.en && /[가-힣]/.test(name.kr ?? '') && !known.has(`${name.en.trim()}\n${name.kr.trim()}`)).map(({ name }) => name.en));
-  assert.deepEqual([...missing], []);
+    for (const { domain, side, en, kr } of doc.conflicts) {
+      assert.ok(kr.length > 1, en);
+      for (const { text, ids, tags } of kr) assert.ok(/[가-힣]/.test(text) && ids.length > 0 && Array.isArray(tags), en);
+      assert.ok(!Object.hasOwn(doc.names[domain][side], en), `한글이 갈린 ${en} 이 names 에도 있다`);
+    }
+    // 모드 풀에 실린 접두·접미 이름은 어느 쓰임엔가 같은 한글로 있어야 한다
+    const known = new Set(Object.values(doc.names).flatMap(({ prefix, suffix }) => [...Object.entries(prefix), ...Object.entries(suffix)]).map((pair) => pair.join('\n')));
+    for (const { en, kr } of doc.conflicts) for (const { text } of kr) known.add(`${en}\n${text}`);
+    const missing = new Set(Object.values(readJson(`${game}/modifiers/records.json`).records)
+      .filter(({ affixType, name }) => ['prefix', 'suffix'].includes(affixType) && name?.en && /[가-힣]/.test(name.kr ?? '') && !known.has(`${name.en.trim()}\n${name.kr.trim()}`)).map(({ name }) => name.en));
+    assert.deepEqual([...missing], []);
+  });
+}
+
+test('poe1 접두·접미 이름표에는 모드 풀에 없던 이름이 있고 짐승 부적은 심연 주얼과 갈린다', () => {
+  const doc = readJson('poe1/affix-names.json');
   // 모드 풀에 없던 것들 — 옛 모드·작업대 제작·장막 해제, 그리고 장비와 한글이 다른 짐승 부적
   assert.ok(doc.names[2].suffix['of Staunching'] && doc.names[9].suffix['of Craft'] && doc.names[28].suffix['of the Order']);
   assert.deepEqual(doc.domains[35].itemClasses, ['AnimalCharm']);
   assert.notEqual(doc.names[35].suffix['of the Slayer'], doc.names[13].suffix['of the Slayer']);
+});
+
+test('poe2 접두·접미 이름표에는 모드 풀에 없던 이름이 있고 종류까지 같은 주얼은 출현 태그로 갈린다', () => {
+  const doc = readJson('poe2/affix-names.json');
+  assert.ok(doc.names[1].prefix["Valkyrie's"] && doc.names[11].prefix.Commanding);
+  assert.notEqual(doc.names[1].suffix['of Rapidity'], doc.names[11].suffix['of Rapidity']);
+  const burning = doc.conflicts.find(({ domain, en }) => domain === 11 && en === 'Burning');
+  assert.equal(burning.kr.filter(({ tags }) => tags.includes('strjewel')).length, 1);
+  assert.equal(burning.kr.filter(({ tags }) => tags.includes('str_radius_jewel')).length, 1);
+  assert.ok(!burning.kr.some(({ tags }) => tags.includes('strjewel') && tags.includes('str_radius_jewel')));
 });
 
 function poe2BaseItems() {

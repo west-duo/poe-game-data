@@ -89,11 +89,10 @@ export interface ItemLabelsFile {
   /** AlternateQualityTypes Id → 기폭제·품질 종류 줄 */
   qualityTypes: Record<string, ItemLabelPair>;
 }
-/** 풀린 규칙 블록 하나 — 원문 파일의 description 하나. kr 이 비면 영문만 있는 스탯이다. */
-/** 접두·접미 이름표 `poe1/affix-names.json` — README 「접두·접미 이름표」. 키 <쓰임>은 Mods.Domain 번호. */
+/** 접두·접미 이름표 `<game>/affix-names.json` — README 「접두·접미 이름표」. 키 <쓰임>은 Mods.Domain 번호. */
 export interface AffixNamesFile {
   format: 'poe-game-data/affix-names@1';
-  game: 'poe1';
+  game: 'poe1' | 'poe2';
   gamePatch: string;
   /** added = 기본 아이템이 없고 다른 쓰임의 아이템에 나중에 붙는다. bases 는 종류만으로 쓰임을 못 가르는 것만. */
   domains: Record<string, { itemClasses: string[]; bases?: Record<string, string[]> } | { added: true }>;
@@ -102,6 +101,7 @@ export interface AffixNamesFile {
   /** 한글이 갈려 names 에 싣지 않은 이름. ids = 그 한글을 쓰는 모드 Id, tags = 그 모드들의 가중치가 0 보다 큰 출현 태그 */
   conflicts: { domain: number; side: 'prefix' | 'suffix'; en: string; kr: { text: string; ids: string[]; tags: string[] }[] }[];
 }
+/** 풀린 규칙 블록 하나 — 원문 파일의 description 하나. kr 이 비면 영문만 있는 스탯이다. */
 export interface StatRuleBlock {
   file: string;
   stats: string[];
