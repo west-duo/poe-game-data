@@ -4,7 +4,7 @@
   "audience": [
     "poe-loot-overlay"
   ],
-  "gamePatch": "1.0.0.2",
+  "gamePatch": "1.0.0.2.5",
   "summary": {
     "totalItems": 5329,
     "ready": 5329,
