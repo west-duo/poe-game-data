@@ -4,7 +4,7 @@
   "audience": [
     "poe-loot-overlay"
   ],
-  "gamePatch": "1.0.0.3.2",
+  "gamePatch": "1.0.0.4.2",
   "summary": {
     "totalItems": 5329,
     "ready": 5329,
@@ -1148,7 +1148,7 @@
       "visualIdentityId": "FourBodyDexInt11",
       "names": {
         "en": "Runeforged Reckoner Jacket",
-        "kr": "룬벼림 고통 재킷"
+        "kr": "룬벼림 청산인 재킷"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt11.dds",
       "assetSha256": "e6d11f122c8a2e6fa683ebb1c9a8365509e0176b4c251dddd80e94faf4a1d242",
@@ -1184,7 +1184,7 @@
       "visualIdentityId": "FourBodyDexInt12_",
       "names": {
         "en": "Runeforged Umbral Garb",
-        "kr": "룬벼림 헌신자 의복"
+        "kr": "룬벼림 그늘진 의복"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt12.dds",
       "assetSha256": "925dc142610c804b2055dff8ed1e28ef20d0102fc0689386bca4fee91750ff13",
@@ -3296,7 +3296,7 @@
       "visualIdentityId": "FourBodyStrDex13_",
       "names": {
         "en": "Runeforged Overclad Armour",
-        "kr": "룬벼림 처형자 방어구"
+        "kr": "룬벼림 과중한 방어구"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex13.dds",
       "assetSha256": "b9d514c22c1772abc848b534038c9b47f0268767b21fb4bd5490a1df86f3d2f2",
@@ -26996,7 +26996,7 @@
       "visualIdentityId": "SkillGemConvalescence",
       "names": {
         "en": "Lightless Stalker",
-        "kr": "Lightless Stalker"
+        "kr": "무광의 추적자"
       },
       "sourceDds": "Art/2DItems/Gems/New/ConvalescenceSkillGem.dds",
       "assetSha256": "97968a46e60a6dc93915c9e59284a8cd23ad04677b8813ddc744edba017a2a51",
@@ -27236,7 +27236,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Parry",
-        "kr": "Parry"
+        "kr": "흘려보내기"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -31568,7 +31568,7 @@
       "visualIdentityId": "SupportGemRupture",
       "names": {
         "en": "Compound Fracture",
-        "kr": "파열"
+        "kr": "복합 분열"
       },
       "sourceDds": "Art/2DItems/Gems/New/NewSupport/RuptureSupportGem.dds",
       "assetSha256": "f41cde3151a93df9499b97386f16924c348d284fde81d7184312d476d8d3c368",
@@ -36716,7 +36716,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Accelerated Growth",
-        "kr": "Accelerated Growth"
+        "kr": "가속된 성장"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36740,7 +36740,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Blood Nova",
-        "kr": "Blood Nova"
+        "kr": "피 폭발"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36752,7 +36752,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Bone Shrapnel",
-        "kr": "Bone Shrapnel"
+        "kr": "뼈 파편"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36764,7 +36764,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Buried Blade",
-        "kr": "Buried Blade"
+        "kr": "매장된 칼날"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36776,7 +36776,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Crater",
-        "kr": "Crater"
+        "kr": "분화구"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36788,7 +36788,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Elemental Discharge",
-        "kr": "Elemental Discharge"
+        "kr": "원소 방출"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36800,7 +36800,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Flesh Chunks",
-        "kr": "Flesh Chunks"
+        "kr": "살점 덩어리"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36812,7 +36812,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Ice Fragments",
-        "kr": "Ice Fragments"
+        "kr": "얼음 파편"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36824,7 +36824,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Impaling Blade",
-        "kr": "Impaling Blade"
+        "kr": "꿰뚫는 칼날"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36836,7 +36836,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Moonbeams",
-        "kr": "Moonbeams"
+        "kr": "달의 광선"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36860,7 +36860,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Skittering Stone",
-        "kr": "Skittering Stone"
+        "kr": "달리는 돌"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -36884,7 +36884,7 @@
       "visualIdentityId": "SkillGemBlank",
       "names": {
         "en": "Toxic Pustules",
-        "kr": "Toxic Pustules"
+        "kr": "맹독성 농포"
       },
       "sourceDds": "Art/2DItems/Gems/New/BlankGem.dds",
       "assetSha256": "e291a336c0e291a11a618255f09c16f281037656a317c150b20b710cb46b49f9",
@@ -41348,7 +41348,7 @@
       "visualIdentityId": "SupportGemWeaponElementalDamage",
       "names": {
         "en": "Elemental Confluence",
-        "kr": "원소 융합"
+        "kr": "원소 합일"
       },
       "sourceDds": "Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.dds",
       "assetSha256": "7e8551f15b283ece5fb5a1eaf5b55261abfd00c6b5000d436c9eb2919b3eac87",
