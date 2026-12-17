@@ -4,7 +4,7 @@
   "audience": [
     "poe-loot-overlay"
   ],
-  "gamePatch": "1.0.0.4.3",
+  "gamePatch": "1.0.0.5",
   "summary": {
     "totalItems": 5329,
     "ready": 5329,
@@ -17655,15 +17655,15 @@
       "status": "ready"
     },
     {
-      "itemId": "crimson-leather",
+      "itemId": "sanguar-thread",
       "metadataId": "Metadata/Items/Currency/ConquerorsReforgeArmourModTier",
       "visualIdentityId": "ConquerorsReforgeArmourModTier",
       "names": {
-        "en": "Crimson Leather",
+        "en": "Sanguar Thread",
         "kr": "진홍 가죽"
       },
-      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonLeather.dds",
-      "assetSha256": "314a0a8d55a2935ca1d2e29b24c581037c0351589ab581aa0217dda0909c74ef",
+      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarThread.dds",
+      "assetSha256": "9989f1926bb3183238bdfc0500fd65c9d2abf4fcb5ba16c5bf6427178290d8d4",
       "status": "ready"
     },
     {
@@ -17727,15 +17727,15 @@
       "status": "ready"
     },
     {
-      "itemId": "crimson-silver",
+      "itemId": "sanguar-oil",
       "metadataId": "Metadata/Items/Currency/ConquerorsReforgeJewelleryModTier",
       "visualIdentityId": "ConquerorsReforgeJewelleryModTier",
       "names": {
-        "en": "Crimson Silver",
+        "en": "Sanguar Oil",
         "kr": "진홍 은"
       },
-      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonSilver.dds",
-      "assetSha256": "b9d3a3c2dac70a2425bf8e17409668ff6099d45f46f63993a788289d262c34a4",
+      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarOil.dds",
+      "assetSha256": "43c68249b88cdbcef9c9f60d00b656951a1dd3155ace6157268a372e9ef4dca0",
       "status": "ready"
     },
     {
@@ -17823,27 +17823,27 @@
       "status": "ready"
     },
     {
-      "itemId": "crimson-copper",
+      "itemId": "sanguar-resin",
       "metadataId": "Metadata/Items/Currency/ConquerorsReforgeWeaponLowQuest",
       "visualIdentityId": "ConquerorsReforgeWeaponModTier_",
       "names": {
-        "en": "Crimson Copper",
+        "en": "Sanguar Resin",
         "kr": "진홍 구리"
       },
-      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper.dds",
-      "assetSha256": "7c332013566d0cecaa13bfb2a14f07b7a529ebe13bb29c665487069f0d00ee8a",
+      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
+      "assetSha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
       "status": "ready"
     },
     {
-      "itemId": "crimson-copper",
+      "itemId": "sanguar-resin",
       "metadataId": "Metadata/Items/Currency/ConquerorsReforgeWeaponModTier",
       "visualIdentityId": "ConquerorsReforgeWeaponModTier_",
       "names": {
-        "en": "Crimson Copper",
+        "en": "Sanguar Resin",
         "kr": "진홍 구리"
       },
-      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper.dds",
-      "assetSha256": "7c332013566d0cecaa13bfb2a14f07b7a529ebe13bb29c665487069f0d00ee8a",
+      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
+      "assetSha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
       "status": "ready"
     },
     {
@@ -50175,15 +50175,15 @@
       "status": "ready"
     },
     {
-      "itemId": "crimson-copper",
+      "itemId": "sanguar-resin",
       "metadataId": "Metadata/Items/QuestItems/Gallows/Conquerors/CrimsonIron",
       "visualIdentityId": "ConquerorsReforgeWeaponModTier_",
       "names": {
-        "en": "Crimson Copper",
+        "en": "Sanguar Resin",
         "kr": "진홍 구리"
       },
-      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper.dds",
-      "assetSha256": "7c332013566d0cecaa13bfb2a14f07b7a529ebe13bb29c665487069f0d00ee8a",
+      "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
+      "assetSha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
       "status": "ready"
     },
     {
@@ -67639,13 +67639,6 @@
       "height": 80,
       "bytes": 8847
     },
-    "314a0a8d55a2935ca1d2e29b24c581037c0351589ab581aa0217dda0909c74ef": {
-      "path": "item-icons/314a0a8d55a2935ca1d2e29b24c581037c0351589ab581aa0217dda0909c74ef.png",
-      "sha256": "314a0a8d55a2935ca1d2e29b24c581037c0351589ab581aa0217dda0909c74ef",
-      "width": 108,
-      "height": 108,
-      "bytes": 20141
-    },
     "314d1cc0fbc85713b7cf4295a8c7c588a829054475ce626af01a0b3e37d96d13": {
       "path": "item-icons/314d1cc0fbc85713b7cf4295a8c7c588a829054475ce626af01a0b3e37d96d13.png",
       "sha256": "314d1cc0fbc85713b7cf4295a8c7c588a829054475ce626af01a0b3e37d96d13",
@@ -69045,6 +69038,13 @@
       "width": 108,
       "height": 108,
       "bytes": 16820
+    },
+    "43c68249b88cdbcef9c9f60d00b656951a1dd3155ace6157268a372e9ef4dca0": {
+      "path": "item-icons/43c68249b88cdbcef9c9f60d00b656951a1dd3155ace6157268a372e9ef4dca0.png",
+      "sha256": "43c68249b88cdbcef9c9f60d00b656951a1dd3155ace6157268a372e9ef4dca0",
+      "width": 108,
+      "height": 108,
+      "bytes": 10564
     },
     "44298e19769938d2cba3f89f166444b5a34bae003fa0573fc6c8bdcee15dbaf3": {
       "path": "item-icons/44298e19769938d2cba3f89f166444b5a34bae003fa0573fc6c8bdcee15dbaf3.png",
@@ -73351,13 +73351,6 @@
       "height": 156,
       "bytes": 17621
     },
-    "7c332013566d0cecaa13bfb2a14f07b7a529ebe13bb29c665487069f0d00ee8a": {
-      "path": "item-icons/7c332013566d0cecaa13bfb2a14f07b7a529ebe13bb29c665487069f0d00ee8a.png",
-      "sha256": "7c332013566d0cecaa13bfb2a14f07b7a529ebe13bb29c665487069f0d00ee8a",
-      "width": 108,
-      "height": 108,
-      "bytes": 18243
-    },
     "7c3bd97bfe6f74d48fa3a003a4e4946271f30f640456bd98239bc8ac03fc7120": {
       "path": "item-icons/7c3bd97bfe6f74d48fa3a003a4e4946271f30f640456bd98239bc8ac03fc7120.png",
       "sha256": "7c3bd97bfe6f74d48fa3a003a4e4946271f30f640456bd98239bc8ac03fc7120",
@@ -75877,6 +75870,13 @@
       "width": 108,
       "height": 108,
       "bytes": 21796
+    },
+    "9989f1926bb3183238bdfc0500fd65c9d2abf4fcb5ba16c5bf6427178290d8d4": {
+      "path": "item-icons/9989f1926bb3183238bdfc0500fd65c9d2abf4fcb5ba16c5bf6427178290d8d4.png",
+      "sha256": "9989f1926bb3183238bdfc0500fd65c9d2abf4fcb5ba16c5bf6427178290d8d4",
+      "width": 108,
+      "height": 108,
+      "bytes": 17184
     },
     "99938b248102ed56b9720cdb1cbd704b61ad1ffd38300eabae02b67a70033305": {
       "path": "item-icons/99938b248102ed56b9720cdb1cbd704b61ad1ffd38300eabae02b67a70033305.png",
@@ -78426,13 +78426,6 @@
       "height": 108,
       "bytes": 16321
     },
-    "b9d3a3c2dac70a2425bf8e17409668ff6099d45f46f63993a788289d262c34a4": {
-      "path": "item-icons/b9d3a3c2dac70a2425bf8e17409668ff6099d45f46f63993a788289d262c34a4.png",
-      "sha256": "b9d3a3c2dac70a2425bf8e17409668ff6099d45f46f63993a788289d262c34a4",
-      "width": 108,
-      "height": 108,
-      "bytes": 20554
-    },
     "b9d514c22c1772abc848b534038c9b47f0268767b21fb4bd5490a1df86f3d2f2": {
       "path": "item-icons/b9d514c22c1772abc848b534038c9b47f0268767b21fb4bd5490a1df86f3d2f2.png",
       "sha256": "b9d514c22c1772abc848b534038c9b47f0268767b21fb4bd5490a1df86f3d2f2",
@@ -80497,6 +80490,13 @@
       "width": 212,
       "height": 316,
       "bytes": 58685
+    },
+    "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41": {
+      "path": "item-icons/d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41.png",
+      "sha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
+      "width": 108,
+      "height": 108,
+      "bytes": 20093
     },
     "d3bb77869d888ce69a80d6d1269878973aad2da08ae8f5c2b0c6eee54462bcff": {
       "path": "item-icons/d3bb77869d888ce69a80d6d1269878973aad2da08ae8f5c2b0c6eee54462bcff.png",
