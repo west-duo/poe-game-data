@@ -1,6 +1,6 @@
 # poe-game-data — AGENTS.md
 
-> **이 파일이 유일한 프로젝트 지침이다** (Claude Code·Codex 공통, 2026-09-24 `CLAUDE.md` 에서 옮김 — 그 전까지 Codex 는 이 지침을 읽지 못했다). Claude Code(2.1.277+)는 저장소에 `CLAUDE.md` 가 없으면 이 파일을 읽는다 — **`CLAUDE.md` 를 다시 만들지 않는다.**
+> **이 파일이 유일한 프로젝트 지침이다** (Claude Code·Codex 공통). Claude Code(2.1.277+)는 저장소에 `CLAUDE.md` 가 없으면 이 파일을 읽는다 — **`CLAUDE.md` 를 다시 만들지 않는다.**
 
 전역 지침(공통 정본 `D:/github/dev-ref-docs/agent-instructions/AGENTS.md`)을 따른다. 본 문서는 프로젝트 특화 최소 선언만 담는다 (2026-07-07 생성, 작업 축적 시 보강).
 
@@ -67,10 +67,10 @@ README 「단일 snapshot과 소비자 레지스트리」: PoE1·PoE2 를 한 co
   하나의 기준 데이터가 아니다. 생성기 하나만 따로 돌려 여기에 쓰고 태그하지 않는다. 전체가 몇 분이다(10-13 실측 2분).
 - 결함은 소비처 층에서 손으로 덮기 전에 이 저장소의 원천(GGPK 재추출·빌더 규칙)에서 고칠 수 있는지 먼저 본다.
 
-## 멀티 페르소나 도메인 (전역 §14)
+## 위험 신호 점검 도메인 (전역 §14)
 
 - **도메인**: Data Generator
-- **핵심 페르소나**: Product Strategist (데이터 품질) + QA (스키마·다국어 정합성)
+- **먼저 볼 곳**: 데이터 품질, 스키마·다국어 정합성
 - **체크리스트**: `D:\github\multi-persona-domain-review-framework\domains\data-generator\`
 
 ## 프로젝트 개요
