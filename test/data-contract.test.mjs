@@ -119,10 +119,10 @@ test('루트 스냅샷은 PoE1·PoE2를 한 태그로 고정한다', () => {
   assert.equal(readJson('poe2/_index.json').snapshot, root.snapshot);
 });
 
-test('PoE2 base item 5,329개는 기존 id와 별개인 안정 ID를 보존한다', () => {
+test('PoE2 base item 5,365개는 기존 id와 별개인 안정 ID를 보존한다', () => {
   const items = poe2BaseItems();
-  // 1.0.0.2: GGPK에서 추출한 발행 대상 아이템 수. 미발행 행을 포함한 metadata-index와는 다르다.
-  assert.equal(items.length, 5_329);
+  // 1.0.1.1.2: GGPK에서 추출한 발행 대상 아이템 수. 미발행 행을 포함한 metadata-index와는 다르다.
+  assert.equal(items.length, 5_365);
   assert.equal(new Set(items.map((item) => item.metadataId)).size, items.length);
   for (const item of items) {
     assert.equal(typeof item.id, 'string');
@@ -141,7 +141,7 @@ test('PoE2 1.0 룬 이름 변경은 안정 ID를 유지하고 방패와 덫을 �
   const index = readJson('poe2/_index.json');
   for (const [group, name, count] of [
     ['armour', 'TowerShield', 60], ['armour', 'Targe', 46],
-    ['armour', 'CrestShield', 45], ['armour', 'Buckler', 51],
+    ['armour', 'CrestShield', 46], ['armour', 'Buckler', 52],
     ['weapons', 'TrapTool', 22],
   ]) {
     const entry = index.groups[group][name];
@@ -188,12 +188,12 @@ test('PoE2 아이콘 매니페스트는 완전하고 PNG 바이너리는 Git에 
   assert.equal('releaseAssetPattern' in index.itemIcons, false);
   assert.deepEqual(index.itemIcons.audience, ['poe-loot-overlay']);
   assert.deepEqual(manifest.summary, {
-    totalItems: 5_329,
-    ready: 5_329,
+    totalItems: 5_365,
+    ready: 5_365,
     noVisualIdentity: 0,
     noDds: 0,
     decodeFailed: 0,
-    uniqueAssets: 2_859,
+    uniqueAssets: 2_868,
   });
   const referenced = new Set(manifest.items.map((item) => item.assetSha256));
   assert.equal(referenced.size, Object.keys(manifest.assets).length);
