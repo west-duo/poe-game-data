@@ -4,14 +4,14 @@
   "audience": [
     "poe-loot-overlay"
   ],
-  "gamePatch": "1.0.0.5",
+  "gamePatch": "1.0.1.1.2",
   "summary": {
-    "totalItems": 5329,
-    "ready": 5329,
+    "totalItems": 5365,
+    "ready": 5365,
     "noVisualIdentity": 0,
     "noDds": 0,
     "decodeFailed": 0,
-    "uniqueAssets": 2859
+    "uniqueAssets": 2868
   },
   "items": [
     {
@@ -339,6 +339,30 @@
       "status": "ready"
     },
     {
+      "itemId": "enriched-crimson-amulet",
+      "metadataId": "Metadata/Items/Amulets/FourAmuletVampire1",
+      "visualIdentityId": "FourAmuletConquerors1__",
+      "names": {
+        "en": "Enriched Crimson Amulet",
+        "kr": "풍부한 진홍색 목걸이"
+      },
+      "sourceDds": "Art/2DItems/Amulets/RogueExileAmulet1.dds",
+      "assetSha256": "1512c4afed7d4c9813f4a7f7c8b0ee04a828140a6246348b2ec0f14b05175ea5",
+      "status": "ready"
+    },
+    {
+      "itemId": "enriched-bloodstone-amulet",
+      "metadataId": "Metadata/Items/Amulets/FourAmuletVampire2",
+      "visualIdentityId": "FourAmuletConquerors2",
+      "names": {
+        "en": "Enriched Bloodstone Amulet",
+        "kr": "풍부한 혈석 목걸이"
+      },
+      "sourceDds": "Art/2DItems/Amulets/RogueExileAmulet2.dds",
+      "assetSha256": "a52e512397cdc165be5421f62713309a506978ada980b3ec8c920f05a763f911",
+      "status": "ready"
+    },
+    {
       "itemId": "archnemesis-mod",
       "metadataId": "Metadata/Items/Archnemesis/ArchnemesisMod",
       "visualIdentityId": "ArchnemesisMod",
@@ -617,6 +641,18 @@
     {
       "itemId": "runemastered-leather-vest",
       "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique1",
+      "visualIdentityId": "FourBodyDex1",
+      "names": {
+        "en": "Runemastered Leather Vest",
+        "kr": "룬숙련 가죽 조끼"
+      },
+      "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex01.dds",
+      "assetSha256": "7bf619a5ea6e4d8027f3415197a61a9d4ffdc8d8ab6598c2b203b1b2c8671b76",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-leather-vest",
+      "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique2",
       "visualIdentityId": "FourBodyDex1",
       "names": {
         "en": "Runemastered Leather Vest",
@@ -1155,12 +1191,12 @@
       "status": "ready"
     },
     {
-      "itemId": "runemastered-torment-jacket",
+      "itemId": "runemastered-reckoner-jacket",
       "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1",
       "visualIdentityId": "FourBodyDexInt11",
       "names": {
-        "en": "Runemastered Torment Jacket",
-        "kr": "룬숙련 고통 재킷"
+        "en": "Runemastered Reckoner Jacket",
+        "kr": "룬숙련 청산인 재킷"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt11.dds",
       "assetSha256": "e6d11f122c8a2e6fa683ebb1c9a8365509e0176b4c251dddd80e94faf4a1d242",
@@ -1677,6 +1713,18 @@
       "names": {
         "en": "Runeforged Ascetic Garb",
         "kr": "룬벼림 고행자 의복"
+      },
+      "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt08.dds",
+      "assetSha256": "429d90765c94c46c8211df3ea1db863a872b577acaa55b0b78569ed569e6a86a",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-ascetic-garb",
+      "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8VerisiumUnique1",
+      "visualIdentityId": "FourBodyDexInt8",
+      "names": {
+        "en": "Runemastered Ascetic Garb",
+        "kr": "룬숙련 고행자 의복"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt08.dds",
       "assetSha256": "429d90765c94c46c8211df3ea1db863a872b577acaa55b0b78569ed569e6a86a",
@@ -2535,6 +2583,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-chieftain-cuirass",
+      "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyStr10VerisiumUnique1",
+      "visualIdentityId": "FourBodyStr10",
+      "names": {
+        "en": "Runemastered Chieftain Cuirass",
+        "kr": "룬숙련 치프틴 흉갑"
+      },
+      "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr10.dds",
+      "assetSha256": "b7aab04e4c092fdde064ddfe06affca2aabd96e43e5c3399b91f13651fd25491",
+      "status": "ready"
+    },
+    {
       "itemId": "colosseum-plate",
       "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyStr11",
       "visualIdentityId": "FourBodyStr11_",
@@ -3165,6 +3225,18 @@
       "names": {
         "en": "Runeforged Gladiator Armour",
         "kr": "룬벼림 검투사 방어구"
+      },
+      "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex10.dds",
+      "assetSha256": "eca0783e6650cac4be7a4f73d230935f1598d610d57e33cc6f3ea3db8ac1af1a",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-gladiator-armour",
+      "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyStrDex10VerisiumUnique1",
+      "visualIdentityId": "FourBodyStrDex10",
+      "names": {
+        "en": "Runemastered Gladiator Armour",
+        "kr": "룬숙련 검투사 방어구"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex10.dds",
       "assetSha256": "eca0783e6650cac4be7a4f73d230935f1598d610d57e33cc6f3ea3db8ac1af1a",
@@ -3855,6 +3927,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-lamellar-mail",
+      "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyStrDex9VerisiumUnique1",
+      "visualIdentityId": "FourBodyStrDex9",
+      "names": {
+        "en": "Runemastered Lamellar Mail",
+        "kr": "룬숙련 라멜라 사슬옷"
+      },
+      "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex09.dds",
+      "assetSha256": "1841137df29b75eccaa9509e135d5d8b92a8afee421d9d30fb78c11dbbe38d06",
+      "status": "ready"
+    },
+    {
       "itemId": "random-body-armour",
       "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyStrDexGamble",
       "visualIdentityId": "FourBodyStrDex1",
@@ -4137,6 +4221,18 @@
       "names": {
         "en": "Maji Platemail",
         "kr": "마지 판금 갑옷"
+      },
+      "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex02.dds",
+      "assetSha256": "d2fc7c59da81e67850acd80b1ecc0dff4713e60d9765cbbcb128e94f8cc8c49b",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-maji-platemail",
+      "metadataId": "Metadata/Items/Armours/BodyArmours/FourBodyStrDexVerisium1Unique1",
+      "visualIdentityId": "FourBodyStrDex2",
+      "names": {
+        "en": "Runemastered Maji Platemail",
+        "kr": "룬숙련 마지 판금 갑옷"
       },
       "sourceDds": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex02.dds",
       "assetSha256": "d2fc7c59da81e67850acd80b1ecc0dff4713e60d9765cbbcb128e94f8cc8c49b",
@@ -5391,6 +5487,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-frayed-shoes",
+      "metadataId": "Metadata/Items/Armours/Boots/FourBootsDexInt1VerisiumUnique1",
+      "visualIdentityId": "FourBootsDexInt1",
+      "names": {
+        "en": "Runemastered Frayed Shoes",
+        "kr": "룬숙련 흐트러진 신발"
+      },
+      "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt01.dds",
+      "assetSha256": "d1d4c744458939ed8865cbd5d8e33d965ed859fec85254965cc7a707140153cb",
+      "status": "ready"
+    },
+    {
       "itemId": "threaded-shoes",
       "metadataId": "Metadata/Items/Armours/Boots/FourBootsDexInt2",
       "visualIdentityId": "FourBootsDexInt2",
@@ -5673,6 +5781,18 @@
       "names": {
         "en": "Featherweight Boots",
         "kr": "초경량 장화"
+      },
+      "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsDex08.dds",
+      "assetSha256": "0a88a15863d1db6e9d4a6ec72e225278ebd275e0b47fc82d5dc9376d0a8a5b41",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-featherweight-boots",
+      "metadataId": "Metadata/Items/Armours/Boots/FourBootsDexUnique1VerisiumUnique1",
+      "visualIdentityId": "FourBootsDex8",
+      "names": {
+        "en": "Runemastered Featherweight Boots",
+        "kr": "룬숙련 초경량 장화"
       },
       "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsDex08.dds",
       "assetSha256": "0a88a15863d1db6e9d4a6ec72e225278ebd275e0b47fc82d5dc9376d0a8a5b41",
@@ -6483,6 +6603,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-reefsteel-greaves",
+      "metadataId": "Metadata/Items/Armours/Boots/FourBootsStr6VerisiumUnique1",
+      "visualIdentityId": "FourBootsStr6",
+      "names": {
+        "en": "Runemastered Reefsteel Greaves",
+        "kr": "룬숙련 암초강철 각반"
+      },
+      "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsStr06.dds",
+      "assetSha256": "4c9fd6875122c905815bb5fdb5a4e371a066743c9b3fb755b24490419889ba25",
+      "status": "ready"
+    },
+    {
       "itemId": "monument-greaves",
       "metadataId": "Metadata/Items/Armours/Boots/FourBootsStr7",
       "visualIdentityId": "FourBootsStr7",
@@ -6501,6 +6633,18 @@
       "names": {
         "en": "Runeforged Monument Greaves",
         "kr": "룬벼림 기념비 각반"
+      },
+      "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsStr07.dds",
+      "assetSha256": "1b67b49d6f4a298cee6f64b27f9c518dd8b1a0fe0e39be21389a4cafb165f31f",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-monument-greaves",
+      "metadataId": "Metadata/Items/Armours/Boots/FourBootsStr7VerisiumUnique1",
+      "visualIdentityId": "FourBootsStr7",
+      "names": {
+        "en": "Runemastered Monument Greaves",
+        "kr": "룬숙련 기념비 각반"
       },
       "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsStr07.dds",
       "assetSha256": "1b67b49d6f4a298cee6f64b27f9c518dd8b1a0fe0e39be21389a4cafb165f31f",
@@ -6861,6 +7005,18 @@
       "names": {
         "en": "Runeforged Bold Sabatons",
         "kr": "룬벼림 대담한 발 덮개"
+      },
+      "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex06.dds",
+      "assetSha256": "2f579e86c2d3ec8f7cedf15afcd076a4ae893f3fed36e1d0585627a215457d40",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-bold-sabatons",
+      "metadataId": "Metadata/Items/Armours/Boots/FourBootsStrDex6VerisiumUnique1",
+      "visualIdentityId": "FourBootsStrDex6",
+      "names": {
+        "en": "Runemastered Bold Sabatons",
+        "kr": "룬숙련 대담한 발 덮개"
       },
       "sourceDds": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex06.dds",
       "assetSha256": "2f579e86c2d3ec8f7cedf15afcd076a4ae893f3fed36e1d0585627a215457d40",
@@ -8559,6 +8715,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-spiral-wraps",
+      "metadataId": "Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique2",
+      "visualIdentityId": "FourGlovesDexInt3",
+      "names": {
+        "en": "Runemastered Spiral Wraps",
+        "kr": "룬숙련 나선 싸개"
+      },
+      "sourceDds": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt03.dds",
+      "assetSha256": "39ad4ab27d7adb7fd46a61a9d5756fa4d76f43d3217f7d0f577d48433971ee9c",
+      "status": "ready"
+    },
+    {
       "itemId": "buckled-wraps",
       "metadataId": "Metadata/Items/Armours/Gloves/FourGlovesDexInt4",
       "visualIdentityId": "FourGlovesDexInt4",
@@ -9609,6 +9777,18 @@
       "names": {
         "en": "Runeforged Destroyer Mitts",
         "kr": "룬벼림 파괴자 미트"
+      },
+      "sourceDds": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
+      "assetSha256": "c4b1aaa31ec2e8d8722a5b6535c070b969d0c73062d84ce2bf00b62c64d92695",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-destroyer-mitts",
+      "metadataId": "Metadata/Items/Armours/Gloves/FourGlovesStr8VerisiumUnique1",
+      "visualIdentityId": "FourGlovesStr8_",
+      "names": {
+        "en": "Runemastered Destroyer Mitts",
+        "kr": "룬숙련 파괴자 미트"
       },
       "sourceDds": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
       "assetSha256": "c4b1aaa31ec2e8d8722a5b6535c070b969d0c73062d84ce2bf00b62c64d92695",
@@ -11415,6 +11595,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-shaded-mask",
+      "metadataId": "Metadata/Items/Armours/Helmets/FourHelmetDexInt7VerisiumUnique1",
+      "visualIdentityId": "FourHelmetDexInt7",
+      "names": {
+        "en": "Runemastered Shaded Mask",
+        "kr": "룬숙련 그늘 가면"
+      },
+      "sourceDds": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt07.dds",
+      "assetSha256": "ed949de76783ea0f31825586d119113bdc2f6e0d761f29a38f4f9ace30ff7541",
+      "status": "ready"
+    },
+    {
       "itemId": "death-mask",
       "metadataId": "Metadata/Items/Armours/Helmets/FourHelmetDexInt8",
       "visualIdentityId": "FourHelmetDexInt8",
@@ -12069,6 +12261,18 @@
       "names": {
         "en": "Runeforged Goliath Greathelm",
         "kr": "룬벼림 골리앗 대헬름"
+      },
+      "sourceDds": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr10.dds",
+      "assetSha256": "2265ac4347ee7422f6b61c2d1525302f420b8b79c793b911d3dd036dd90172f7",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-goliath-greathelm",
+      "metadataId": "Metadata/Items/Armours/Helmets/FourHelmetStr10VerisiumUnique1",
+      "visualIdentityId": "FourHelmetStr10_",
+      "names": {
+        "en": "Runemastered Goliath Greathelm",
+        "kr": "룬숙련 골리앗 대헬름"
       },
       "sourceDds": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr10.dds",
       "assetSha256": "2265ac4347ee7422f6b61c2d1525302f420b8b79c793b911d3dd036dd90172f7",
@@ -12951,6 +13155,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runemastered-closed-helm",
+      "metadataId": "Metadata/Items/Armours/Helmets/FourHelmetStrDex6VerisiumUnique1",
+      "visualIdentityId": "FourHelmetStrDex6_",
+      "names": {
+        "en": "Runemastered Closed Helm",
+        "kr": "룬숙련 폐쇄형 헬름"
+      },
+      "sourceDds": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex06.dds",
+      "assetSha256": "9b630301ba956101df75ab73c9444987d39eee62be3b343f9fedf19b366a885a",
+      "status": "ready"
+    },
+    {
       "itemId": "decorated-helm",
       "metadataId": "Metadata/Items/Armours/Helmets/FourHelmetStrDex7",
       "visualIdentityId": "FourHelmetStrDex7",
@@ -13533,6 +13749,18 @@
       "names": {
         "en": "Runeforged Lavish Crown",
         "kr": "룬벼림 아낌없는 왕관"
+      },
+      "sourceDds": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr07.dds",
+      "assetSha256": "a984aa580cbe604e3f2373be62e26f7f3356f7b1be3251290545c18c284100ee",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-lavish-crown",
+      "metadataId": "Metadata/Items/Armours/Helmets/FourHelmetStrInt7VerisiumUnique1",
+      "visualIdentityId": "FourHelmetStrInt7__",
+      "names": {
+        "en": "Runemastered Lavish Crown",
+        "kr": "룬숙련 아낌없는 왕관"
       },
       "sourceDds": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr07.dds",
       "assetSha256": "a984aa580cbe604e3f2373be62e26f7f3356f7b1be3251290545c18c284100ee",
@@ -14241,6 +14469,18 @@
       "names": {
         "en": "Runeforged Laminate Buckler",
         "kr": "룬벼림 합판 버클러"
+      },
+      "sourceDds": "Art/2DItems/Offhand/Shields/Buckler09.dds",
+      "assetSha256": "8de45cea69e9f1d203dbdeae3033fe9e88e85263fe8538d206bf5a55cf3be81b",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-laminate-buckler",
+      "metadataId": "Metadata/Items/Armours/Shields/FourShieldDex9VerisiumUnique1",
+      "visualIdentityId": "FourShieldDex9",
+      "names": {
+        "en": "Runemastered Laminate Buckler",
+        "kr": "룬숙련 합판 버클러"
       },
       "sourceDds": "Art/2DItems/Offhand/Shields/Buckler09.dds",
       "assetSha256": "8de45cea69e9f1d203dbdeae3033fe9e88e85263fe8538d206bf5a55cf3be81b",
@@ -15561,6 +15801,18 @@
       "names": {
         "en": "Runeforged Deified Crest Shield",
         "kr": "룬벼림 신격화된 문양 방패"
+      },
+      "sourceDds": "Art/2DItems/Offhand/Shields/Crest11.dds",
+      "assetSha256": "02d5be18a86deca00fdcd26de7cf425b51453d67bd59cd089ef627d2cf22fb7c",
+      "status": "ready"
+    },
+    {
+      "itemId": "runemastered-deified-crest-shield",
+      "metadataId": "Metadata/Items/Armours/Shields/FourShieldStrInt11VerisiumUnique1",
+      "visualIdentityId": "FourShieldStrInt11",
+      "names": {
+        "en": "Runemastered Deified Crest Shield",
+        "kr": "룬숙련 신격화된 문양 방패"
       },
       "sourceDds": "Art/2DItems/Offhand/Shields/Crest11.dds",
       "assetSha256": "02d5be18a86deca00fdcd26de7cf425b51453d67bd59cd089ef627d2cf22fb7c",
@@ -17660,7 +17912,7 @@
       "visualIdentityId": "ConquerorsReforgeArmourModTier",
       "names": {
         "en": "Sanguar Thread",
-        "kr": "진홍 가죽"
+        "kr": "혈귀 실낱"
       },
       "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarThread.dds",
       "assetSha256": "9989f1926bb3183238bdfc0500fd65c9d2abf4fcb5ba16c5bf6427178290d8d4",
@@ -17732,7 +17984,7 @@
       "visualIdentityId": "ConquerorsReforgeJewelleryModTier",
       "names": {
         "en": "Sanguar Oil",
-        "kr": "진홍 은"
+        "kr": "혈귀 성유"
       },
       "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarOil.dds",
       "assetSha256": "43c68249b88cdbcef9c9f60d00b656951a1dd3155ace6157268a372e9ef4dca0",
@@ -17828,7 +18080,7 @@
       "visualIdentityId": "ConquerorsReforgeWeaponModTier_",
       "names": {
         "en": "Sanguar Resin",
-        "kr": "진홍 구리"
+        "kr": "혈귀 수지"
       },
       "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
       "assetSha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
@@ -17840,7 +18092,7 @@
       "visualIdentityId": "ConquerorsReforgeWeaponModTier_",
       "names": {
         "en": "Sanguar Resin",
-        "kr": "진홍 구리"
+        "kr": "혈귀 수지"
       },
       "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
       "assetSha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
@@ -18276,6 +18528,30 @@
       },
       "sourceDds": "Art/2DItems/Currency/ConflictOrbRank1.dds",
       "assetSha256": "73ca94f5ca39b4e7a80fe5c6c5acb110f42a3498daedeed4427a0c624d608235",
+      "status": "ready"
+    },
+    {
+      "itemId": "bloodbound-essence",
+      "metadataId": "Metadata/Items/Currency/CurrencyConquerorsBloodboundEssence",
+      "visualIdentityId": "CurrencyConquerorsBloodboundEssence",
+      "names": {
+        "en": "Bloodbound Essence",
+        "kr": "혈속박 정수"
+      },
+      "sourceDds": "Art/2DItems/Currency/Essence/BloodboundEssence.dds",
+      "assetSha256": "40b772cb10410906e2a0c706b70b8e62afca1bbc0bac66271f9d046c0b052b57",
+      "status": "ready"
+    },
+    {
+      "itemId": "essence-of-the-sanguar",
+      "metadataId": "Metadata/Items/Currency/CurrencyConquerorsSanguarEssence",
+      "visualIdentityId": "CurrencyConquerorsSanguarEssence_",
+      "names": {
+        "en": "Essence of the Sanguar",
+        "kr": "혈귀의 정수"
+      },
+      "sourceDds": "Art/2DItems/Currency/Essence/SanguarEssence.dds",
+      "assetSha256": "3b83c479c284b0584626c6220341d4b54623cfd1f9997cd88be3affb31285c75",
       "status": "ready"
     },
     {
@@ -32103,6 +32379,18 @@
       "status": "ready"
     },
     {
+      "itemId": "toxic-residue",
+      "metadataId": "Metadata/Items/Gem/SupportGemToxicResidue",
+      "visualIdentityId": "SupportGemToxicResidue",
+      "names": {
+        "en": "Toxic Residue",
+        "kr": "맹독성 찌꺼기"
+      },
+      "sourceDds": "Art/2DItems/Gems/New/NewSupport/ToxicResidueSupportGem.dds",
+      "assetSha256": "56962000e36f24b4e9bde37e7700fd72cb878d7cde76a5bfcefd753ca58cc289",
+      "status": "ready"
+    },
+    {
       "itemId": "tremors",
       "metadataId": "Metadata/Items/Gem/SupportGemTremors",
       "visualIdentityId": "SupportGemTremors",
@@ -41607,6 +41895,18 @@
       "status": "ready"
     },
     {
+      "itemId": "scattered-fragments",
+      "metadataId": "Metadata/Items/Gems/SupportGemScatteredFragments",
+      "visualIdentityId": "SupportGemScatteredFragments",
+      "names": {
+        "en": "Scattered Fragments",
+        "kr": "흩어진 파편"
+      },
+      "sourceDds": "Art/2DItems/Gems/New/NewSupport/ScatteredFragmentsSupportGem.dds",
+      "assetSha256": "bc84040ba3c8090ab96297c95ca9d0637cd490c324c3cbfdb00172c3b562ab4d",
+      "status": "ready"
+    },
+    {
       "itemId": "multishot-i",
       "metadataId": "Metadata/Items/Gems/SupportGemScattershot",
       "visualIdentityId": "SupportGemMultipleProjectiles__",
@@ -50180,7 +50480,7 @@
       "visualIdentityId": "ConquerorsReforgeWeaponModTier_",
       "names": {
         "en": "Sanguar Resin",
-        "kr": "진홍 구리"
+        "kr": "혈귀 수지"
       },
       "sourceDds": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
       "assetSha256": "d37e00ff9595b3a4be5a4f5a3bf75c3ca0f1901502d5968f9b2e721921b2bc41",
@@ -50244,6 +50544,30 @@
       },
       "sourceDds": "Art/2DItems/QuestItems/ReforgingHammer.dds",
       "assetSha256": "3fe613ced21514bb00fe825fd0f3bf2c46f8a51e05b774859d2ef806310172c7",
+      "status": "ready"
+    },
+    {
+      "itemId": "perfect-coalesced-essence",
+      "metadataId": "Metadata/Items/QuestItems/Gallows/Endgame/AbyssUnderworldBoatTokenLeftEye",
+      "visualIdentityId": "AbyssUnderworldBoatTokenPerfect",
+      "names": {
+        "en": "Perfect Coalesced Essence",
+        "kr": "완벽한 응결된 정수"
+      },
+      "sourceDds": "Art/2DItems/QuestItems/CoalescedEssence3.dds",
+      "assetSha256": "666cce8b51adc4702479e405419b428b802ee60e0fff75bae9578780f3660235",
+      "status": "ready"
+    },
+    {
+      "itemId": "depleted-coalesced-essence",
+      "metadataId": "Metadata/Items/QuestItems/Gallows/Endgame/AbyssUnderworldBoatTokenRightEye",
+      "visualIdentityId": "AbyssUnderworldBoatTokenDepleted",
+      "names": {
+        "en": "Depleted Coalesced Essence",
+        "kr": "고갈된 응결된 정수"
+      },
+      "sourceDds": "Art/2DItems/QuestItems/CoalescedEssence4.dds",
+      "assetSha256": "c6595cd3c836df6871bbf021d71ab67230f529bc06917fb8694fa44acce2280e",
       "status": "ready"
     },
     {
@@ -53760,6 +54084,18 @@
       },
       "sourceDds": "Art/2DItems/Currency/Expedition2/ExpeditionReligionAncientAugment.dds",
       "assetSha256": "73e03846fc2e213766b00307c4bd6e389f1ad0a6409a2e9b906458d04649062f",
+      "status": "ready"
+    },
+    {
+      "itemId": "bat-idol",
+      "metadataId": "Metadata/Items/SoulCores/IdolBat",
+      "visualIdentityId": "IdolBat_",
+      "names": {
+        "en": "Bat Idol",
+        "kr": "박쥐 우상"
+      },
+      "sourceDds": "Art/2DItems/Currency/TormentedSpiritSocketables/IdolofBat.dds",
+      "assetSha256": "ae153cf425af0847ae3dd59ed2f8f97db3edde56c9cb1c4b324c597857ec8d71",
       "status": "ready"
     },
     {
@@ -58395,6 +58731,42 @@
       "status": "ready"
     },
     {
+      "itemId": "runeforged-glass-shank",
+      "metadataId": "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium1",
+      "visualIdentityId": "FourDagger1_",
+      "names": {
+        "en": "Runeforged Glass Shank",
+        "kr": "룬벼림 유리 단도"
+      },
+      "sourceDds": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger01.dds",
+      "assetSha256": "3798add0f8d90b1d598070b6eaa4d79eeb3f179459e0947f2bc59b0be681ac87",
+      "status": "ready"
+    },
+    {
+      "itemId": "runeforged-crone-knife",
+      "metadataId": "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium2",
+      "visualIdentityId": "FourDagger2",
+      "names": {
+        "en": "Runeforged Crone Knife",
+        "kr": "룬벼림 노파 단도"
+      },
+      "sourceDds": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger02.dds",
+      "assetSha256": "917e7b8d7729138794cbdb5b1d5bf4e208a07a238db998f196180ebafa1ee0a4",
+      "status": "ready"
+    },
+    {
+      "itemId": "runeforged-bloodletting-dagger",
+      "metadataId": "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium8",
+      "visualIdentityId": "FourDagger8",
+      "names": {
+        "en": "Runeforged Bloodletting Dagger",
+        "kr": "룬벼림 출혈 과다 단검"
+      },
+      "sourceDds": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger08.dds",
+      "assetSha256": "099422ef79b75b5ffa87aee1f4575216677dc4c1247250af8dcc93a912903a5c",
+      "status": "ready"
+    },
+    {
       "itemId": "splintered-flail",
       "metadataId": "Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlail1",
       "visualIdentityId": "FourFlail1__",
@@ -60051,6 +60423,42 @@
       "status": "ready"
     },
     {
+      "itemId": "runeforged-shortsword",
+      "metadataId": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1a",
+      "visualIdentityId": "FourOneHandSword1",
+      "names": {
+        "en": "Runeforged Shortsword",
+        "kr": "룬벼림 절단도"
+      },
+      "sourceDds": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.dds",
+      "assetSha256": "7dc57e55c5e4666cccd002019d857963db9eac45611404c024e9258e6e329d62",
+      "status": "ready"
+    },
+    {
+      "itemId": "runeforged-shortsword",
+      "metadataId": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1b",
+      "visualIdentityId": "FourOneHandSword1",
+      "names": {
+        "en": "Runeforged Shortsword",
+        "kr": "룬벼림 절단도"
+      },
+      "sourceDds": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.dds",
+      "assetSha256": "7dc57e55c5e4666cccd002019d857963db9eac45611404c024e9258e6e329d62",
+      "status": "ready"
+    },
+    {
+      "itemId": "runeforged-sanctuary-sword",
+      "metadataId": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium3",
+      "visualIdentityId": "FourOneHandSword3",
+      "names": {
+        "en": "Runeforged Sanctuary Sword",
+        "kr": "룬벼림 성역 칼날"
+      },
+      "sourceDds": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword03.dds",
+      "assetSha256": "65f6c2c32c032409ed77c27265425263316d629c9d527b87ceaba6a09ec7e775",
+      "status": "ready"
+    },
+    {
       "itemId": "golden-blade",
       "metadataId": "Metadata/items/Weapons/OneHandWeapons/OneHandSwords/OneHandSwordDemigods1",
       "visualIdentityId": "UniqueOneHandSwordDemigods1",
@@ -61380,6 +61788,18 @@
       },
       "sourceDds": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow01.dds",
       "assetSha256": "d83f2dee36a24ab17ad781dc84ab40136d5149225c4fcee29c9e6272a8e1a544",
+      "status": "ready"
+    },
+    {
+      "itemId": "runeforged-piercing-crossbow",
+      "metadataId": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium10",
+      "visualIdentityId": "FourCrossbow10",
+      "names": {
+        "en": "Runeforged Piercing Crossbow",
+        "kr": "룬벼림 관통 석궁"
+      },
+      "sourceDds": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow10.dds",
+      "assetSha256": "b482e850be8a583a1a786dddebd6a8df915a9f00ebb27787b32e46d28bfa7614",
       "status": "ready"
     },
     {
@@ -63939,6 +64359,18 @@
       "status": "ready"
     },
     {
+      "itemId": "runeforged-arced-blade",
+      "metadataId": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6b",
+      "visualIdentityId": "FourTwoHandSword6",
+      "names": {
+        "en": "Runeforged Arced Blade",
+        "kr": "룬벼림 원호 칼날"
+      },
+      "sourceDds": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword06.dds",
+      "assetSha256": "ac09a06527ee70816c60660e7f3d92a6d6ee321e0df39ba17e2c1422edca3477",
+      "status": "ready"
+    },
+    {
       "itemId": "energy-blade",
       "metadataId": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/StormBladeTwoHand",
       "visualIdentityId": "StormBladeTwoHand_",
@@ -65398,6 +65830,13 @@
       "width": 64,
       "height": 64,
       "bytes": 4003
+    },
+    "1512c4afed7d4c9813f4a7f7c8b0ee04a828140a6246348b2ec0f14b05175ea5": {
+      "path": "item-icons/1512c4afed7d4c9813f4a7f7c8b0ee04a828140a6246348b2ec0f14b05175ea5.png",
+      "sha256": "1512c4afed7d4c9813f4a7f7c8b0ee04a828140a6246348b2ec0f14b05175ea5",
+      "width": 108,
+      "height": 108,
+      "bytes": 18986
     },
     "1514fb998eeee9e822e337a817fde22ad21728fe259fd2645f0ee3717665a6c4": {
       "path": "item-icons/1514fb998eeee9e822e337a817fde22ad21728fe259fd2645f0ee3717665a6c4.png",
@@ -68409,6 +68848,13 @@
       "height": 108,
       "bytes": 19182
     },
+    "3b83c479c284b0584626c6220341d4b54623cfd1f9997cd88be3affb31285c75": {
+      "path": "item-icons/3b83c479c284b0584626c6220341d4b54623cfd1f9997cd88be3affb31285c75.png",
+      "sha256": "3b83c479c284b0584626c6220341d4b54623cfd1f9997cd88be3affb31285c75",
+      "width": 108,
+      "height": 108,
+      "bytes": 20221
+    },
     "3b88cf9675a2d659868193277c6a6d32d503d47f36560215238ee79b7e368d1d": {
       "path": "item-icons/3b88cf9675a2d659868193277c6a6d32d503d47f36560215238ee79b7e368d1d.png",
       "sha256": "3b88cf9675a2d659868193277c6a6d32d503d47f36560215238ee79b7e368d1d",
@@ -68758,6 +69204,13 @@
       "width": 212,
       "height": 212,
       "bytes": 39806
+    },
+    "40b772cb10410906e2a0c706b70b8e62afca1bbc0bac66271f9d046c0b052b57": {
+      "path": "item-icons/40b772cb10410906e2a0c706b70b8e62afca1bbc0bac66271f9d046c0b052b57.png",
+      "sha256": "40b772cb10410906e2a0c706b70b8e62afca1bbc0bac66271f9d046c0b052b57",
+      "width": 108,
+      "height": 108,
+      "bytes": 25012
     },
     "40e74221cd28874c3bf83209166723fbba2af5a6c8250f1f319ee5b5b53946e7": {
       "path": "item-icons/40e74221cd28874c3bf83209166723fbba2af5a6c8250f1f319ee5b5b53946e7.png",
@@ -70383,6 +70836,13 @@
       "height": 80,
       "bytes": 13086
     },
+    "56962000e36f24b4e9bde37e7700fd72cb878d7cde76a5bfcefd753ca58cc289": {
+      "path": "item-icons/56962000e36f24b4e9bde37e7700fd72cb878d7cde76a5bfcefd753ca58cc289.png",
+      "sha256": "56962000e36f24b4e9bde37e7700fd72cb878d7cde76a5bfcefd753ca58cc289",
+      "width": 108,
+      "height": 108,
+      "bytes": 17138
+    },
     "56cd379c3c318877c967cfabe4ddba86504654f6f805665ab8bff7c65f365e5f": {
       "path": "item-icons/56cd379c3c318877c967cfabe4ddba86504654f6f805665ab8bff7c65f365e5f.png",
       "sha256": "56cd379c3c318877c967cfabe4ddba86504654f6f805665ab8bff7c65f365e5f",
@@ -71705,6 +72165,13 @@
       "width": 108,
       "height": 108,
       "bytes": 15353
+    },
+    "666cce8b51adc4702479e405419b428b802ee60e0fff75bae9578780f3660235": {
+      "path": "item-icons/666cce8b51adc4702479e405419b428b802ee60e0fff75bae9578780f3660235.png",
+      "sha256": "666cce8b51adc4702479e405419b428b802ee60e0fff75bae9578780f3660235",
+      "width": 212,
+      "height": 212,
+      "bytes": 92203
     },
     "66805afa4bdef1e8a4395adfef6c458343172b8ab1cd2d76c8fe1d2cd84a5dd1": {
       "path": "item-icons/66805afa4bdef1e8a4395adfef6c458343172b8ab1cd2d76c8fe1d2cd84a5dd1.png",
@@ -76753,6 +77220,13 @@
       "height": 212,
       "bytes": 58843
     },
+    "a52e512397cdc165be5421f62713309a506978ada980b3ec8c920f05a763f911": {
+      "path": "item-icons/a52e512397cdc165be5421f62713309a506978ada980b3ec8c920f05a763f911.png",
+      "sha256": "a52e512397cdc165be5421f62713309a506978ada980b3ec8c920f05a763f911",
+      "width": 108,
+      "height": 108,
+      "bytes": 19171
+    },
     "a557463de8ef3d2f5730f3c4e6303a2680dfdeb2f6a8ac12cefa56f9c2d5c6b1": {
       "path": "item-icons/a557463de8ef3d2f5730f3c4e6303a2680dfdeb2f6a8ac12cefa56f9c2d5c6b1.png",
       "sha256": "a557463de8ef3d2f5730f3c4e6303a2680dfdeb2f6a8ac12cefa56f9c2d5c6b1",
@@ -77466,6 +77940,13 @@
       "width": 80,
       "height": 80,
       "bytes": 13566
+    },
+    "ae153cf425af0847ae3dd59ed2f8f97db3edde56c9cb1c4b324c597857ec8d71": {
+      "path": "item-icons/ae153cf425af0847ae3dd59ed2f8f97db3edde56c9cb1c4b324c597857ec8d71.png",
+      "sha256": "ae153cf425af0847ae3dd59ed2f8f97db3edde56c9cb1c4b324c597857ec8d71",
+      "width": 108,
+      "height": 108,
+      "bytes": 18097
     },
     "ae1e3975282eb06b9f9b07bd0d8e316b15be35f5ae4b75c67eead09ef200cd53": {
       "path": "item-icons/ae1e3975282eb06b9f9b07bd0d8e316b15be35f5ae4b75c67eead09ef200cd53.png",
@@ -78671,6 +79152,13 @@
       "height": 212,
       "bytes": 67802
     },
+    "bc84040ba3c8090ab96297c95ca9d0637cd490c324c3cbfdb00172c3b562ab4d": {
+      "path": "item-icons/bc84040ba3c8090ab96297c95ca9d0637cd490c324c3cbfdb00172c3b562ab4d.png",
+      "sha256": "bc84040ba3c8090ab96297c95ca9d0637cd490c324c3cbfdb00172c3b562ab4d",
+      "width": 108,
+      "height": 108,
+      "bytes": 17686
+    },
     "bc8966e3f0e77de8a8680884ceccc4843760f7f2384c597dd68479449b6613e3": {
       "path": "item-icons/bc8966e3f0e77de8a8680884ceccc4843760f7f2384c597dd68479449b6613e3.png",
       "sha256": "bc8966e3f0e77de8a8680884ceccc4843760f7f2384c597dd68479449b6613e3",
@@ -79454,6 +79942,13 @@
       "width": 212,
       "height": 420,
       "bytes": 84965
+    },
+    "c6595cd3c836df6871bbf021d71ab67230f529bc06917fb8694fa44acce2280e": {
+      "path": "item-icons/c6595cd3c836df6871bbf021d71ab67230f529bc06917fb8694fa44acce2280e.png",
+      "sha256": "c6595cd3c836df6871bbf021d71ab67230f529bc06917fb8694fa44acce2280e",
+      "width": 212,
+      "height": 212,
+      "bytes": 63057
     },
     "c65c85e37ef4662130cb6030de369d59043f44043996bb45f0929a62b1b12c61": {
       "path": "item-icons/c65c85e37ef4662130cb6030de369d59043f44043996bb45f0929a62b1b12c61.png",
